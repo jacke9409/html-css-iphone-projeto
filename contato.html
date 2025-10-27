@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vendas iPhone</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ===== Estilo do menu ===== */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(6px);
+      padding: 10px 0;
+      text-align: center;
+      z-index: 1000;
+    }
+
+    .menu a, .menu button {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      transition: color 0.3s;
+      font-size: 18px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .menu a:hover, .menu button:hover {
+      color: #00bfff;
+    }
+
+    /* ===== Ajuste do vídeo de fundo ===== */
+    #intro-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    .video-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: -1;
+    }
+
+    /* ===== Estilo geral da página ===== */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: white;
+      padding-top: 60px; /* espaço para o menu fixo */
+      background: #000;
+    }
+
+    .pagina-inicial {
+      text-align: center;
+      padding: 100px 20px 50px;
+    }
+
+    .div-principal {
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .opcoes_cores {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .opcoes_cores input {
+      display: none;
+    }
+
+    .cor {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      margin: 0 5px;
+      cursor: pointer;
+      border: 2px solid white;
+    }
+
+    .cor_amarelo { background: yellow; }
+    .cor_azul { background: blue; }
+    .cor_branca { background: white; }
+    .cor_preta { background: black; }
+    .cor_roxa { background: purple; }
+    .cor_vermelha { background: red; }
+
+    #iphone-img {
+      display: block;
+      margin: 50px auto;
+      max-width: 300px;
+      width: 80%;
+    }
+
+    section {
+      padding: 50px 20px;
+      background: rgba(0, 0, 0, 0.5);
+      margin: 20px auto;
+      max-width: 800px;
+      border-radius: 10px;
+    }
+
+    section h2 {
+      margin-top: 0;
+    }
+
+    button.comprar {
+      margin-top: 15px;
+      padding: 12px 25px;
+      font-size: 18px;
+      background: linear-gradient(135deg, #007aff, #0051a8);
+      border: none;
+      color: rgb(117, 60, 190);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button.comprar:hover {
+      background: linear-gradient(135deg, #0056b3, #003d80);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Menu de navegação ===== -->
+  <header>
+    <nav class="menu">
+      <a href="#contato">Sobre</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+  </header>
+
+  <!-- Vídeo de fundo -->
+  <video id="intro-video" autoplay muted loop>
+    <source src="videos/Comercial iPhone 11 — Apple.mp4" type="video/mp4" />
+    Seu navegador não suporta o vídeo.
+  </video>
+
+  <!-- Camada translúcida -->
+  <div class="video-overlay"></div>
+
+  <!-- Seção de apresentação -->
+  <section class="pagina-inicial">
+    <h1>Bem-vindo à Nossa Loja de Celulares!</h1>
+    <p>Descubra os melhores smartphones com ofertas imperdíveis.</p>
+    <img src="img/logo.png" alt="Imagem da Loja de Celulares" />
+  </section>
+
+  <!-- Conteúdo principal -->
+  <main>
+    <div class="div-principal">
+      <h2>iPhone e suas versões</h2>
+      <h3>O celular com estilo, desempenho e resistência.</h3>
+      <p>Disponível em vários tamanhos e cores. Escolha o seu preferido!</p>
+      <h6>A partir de R$899,50/mês ou R$10.899*</h6>
+
+      <button class="comprar">Comprar!</button>
+
+      <h5>Escolha a sua cor:</h5>
+
+      <div class="opcoes_cores">
+        <input type="radio" name="cor" id="amarelo" onclick="trocarimagem('iphone-amarelo.png')" />
+        <label for="amarelo" class="cor cor_amarelo"></label>
+
+        <input type="radio" name="cor" id="azul" onclick="trocarimagem('iphone-azul.png')" checked />
+        <label for="azul" class="cor cor_azul"></label>
+
+        <input type="radio" name="cor" id="branco" onclick="trocarimagem('iphone-branco.png')" />
+        <label for="branco" class="cor cor_branca"></label>
+
+        <input type="radio" name="cor" id="preto" onclick="trocarimagem('iphone-preto.png')" />
+        <label for="preto" class="cor cor_preta"></label>
+
+        <input type="radio" name="cor" id="roxo" onclick="trocarimagem('iphone-roxo.png')" />
+        <label for="roxo" class="cor cor_roxa"></label>
+
+        <input type="radio" name="cor" id="vermelho" onclick="trocarimagem('iphone-vermelho.png')" />
+        <label for="vermelho" class="cor cor_vermelha"></label>
+      </div>
+    </div>
+
+    <img id="iphone-img" src="img/iphone-azul.png" alt="Imagem do iPhone" />
+  </main>
+
+  <!-- ===== Seção Sobre ===== -->
+  <section id="sobre">
+    <h2>Sobre Nós</h2>
+    <p>Somos uma loja especializada em iPhones novos e seminovos, com garantia e qualidade Apple. Nosso objetivo é oferecer os melhores produtos e atendimento personalizado para nossos clientes.</p>
+  </section>
+
+  <!-- ===== Script para trocar imagens ===== -->
+  <script>
+    function trocarimagem(nomeImagem) {
+      var img = document.getElementById('iphone-img');
+      img.onerror = function() {
+        this.src = './img/iphone-azul.png';
+      };
+      img.src = './img/' + nomeImagem;
+    }
+  </script>
+
+</body>
+</html>
